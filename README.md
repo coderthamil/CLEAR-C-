@@ -9,11 +9,81 @@ A safe, dependency-free Windows `C:` drive storage cleaner written in modern Rus
 
 ---
 
+## Quick Start (How to Download & Use)
+
+> **Note:** `clearc.exe` is a **command-line tool**. Run it inside **PowerShell** or **Windows Terminal** (double-clicking the `.exe` in File Explorer will flash open and close right away).
+
+### 1. Download `clearc`
+
+**Option A — Download ZIP (easiest, no Git required):**
+1. Open **https://github.com/coderthamil/CLEAR-C-**
+2. Click the green **`<> Code`** button → **Download ZIP**
+3. Right-click the downloaded `.zip` file → **Extract All...**
+4. Open the extracted `CLEAR-C-main` folder, right-click empty space → **Open in Terminal** (or **Open PowerShell window here**)
+
+**Option B — Clone with Git (for developers):**
+```powershell
+git clone https://github.com/coderthamil/CLEAR-C-.git
+cd CLEAR-C-
+```
+
+### 2. Install Rust & Build (one-time setup)
+
+If Rust is not installed yet, run:
+```powershell
+winget install --id Rustlang.Rustup -e
+```
+
+If you do **not** have Visual Studio C++ Build Tools installed, install the self-contained GNU toolchain (includes its own linker):
+```powershell
+rustup toolchain install stable-x86_64-pc-windows-gnu --profile default
+rustup default stable-x86_64-pc-windows-gnu
+```
+
+Close and reopen Terminal inside the `CLEAR-C-` folder, then build:
+```powershell
+cargo build --release
+```
+
+Your ready-to-use executable is created at **`.\target\release\clearc.exe`**.
+
+### 3. Use `clearc`
+
+```powershell
+# 1. Safe preview (default — scans C:\ for 7+ day old junk, deletes nothing)
+.\target\release\clearc.exe
+
+# 2. Preview including developer caches (npm, pip, uv, NuGet, Cargo, Gradle)
+.\target\release\clearc.exe --include-dev
+
+# 3. Preview recent browser & temp caches too (no 7-day wait)
+.\target\release\clearc.exe --include-dev --min-age-days 0
+
+# 4. Delete eligible files (always shows a preview and asks [y/N] first!)
+.\target\release\clearc.exe --apply
+
+# Or clean only a specific category:
+.\target\release\clearc.exe --category user-temp --apply
+```
+
+### 4. (Optional) Run `clearc` From Any Folder
+
+Copy `clearc.exe` into a folder on your `PATH`:
+```powershell
+New-Item -ItemType Directory -Path "$env:USERPROFILE\.local\bin" -Force | Out-Null
+Copy-Item .\target\release\clearc.exe "$env:USERPROFILE\.local\bin\clearc.exe" -Force
+```
+
+After reopening Terminal, just type `clearc` from anywhere.
+
+---
+
 ## Table of Contents
 
-1. [What It Cleans (and What It Never Touches)](#what-it-cleans-and-what-it-never-touches)
-2. [Safety Guardrails](#safety-guardrails)
-3. [Step-by-Step Tutorial](#step-by-step-tutorial)
+1. [Quick Start (How to Download & Use)](#quick-start-how-to-download--use)
+2. [What It Cleans (and What It Never Touches)](#what-it-cleans-and-what-it-never-touches)
+3. [Safety Guardrails](#safety-guardrails)
+4. [Detailed Tutorial](#detailed-tutorial)
    - [Step 1: Install Rust on Windows](#step-1-install-rust-on-windows)
    - [Step 2: Clone and Build](#step-2-clone-and-build)
    - [Step 3: Inspect What `clearc` Will Scan](#step-3-inspect-what-clearc-will-scan)
@@ -21,13 +91,13 @@ A safe, dependency-free Windows `C:` drive storage cleaner written in modern Rus
    - [Step 5: Clean Specific Categories](#step-5-clean-specific-categories)
    - [Step 6: Reclaim Developer & Recent Browser Caches](#step-6-reclaim-developer--recent-browser-caches)
    - [Step 7 (Optional): Add `clearc` to Your `PATH`](#step-7-optional-add-clearc-to-your-path)
-4. [CLI Options Reference](#cli-options-reference)
-5. [Categories Reference](#categories-reference)
-6. [JSON Output & Scripting](#json-output--scripting)
-7. [Running Tests & Lints](#running-tests--lints)
-8. [Troubleshooting](#troubleshooting)
-9. [Project Structure](#project-structure)
-10. [License](#license)
+5. [CLI Options Reference](#cli-options-reference)
+6. [Categories Reference](#categories-reference)
+7. [JSON Output & Scripting](#json-output--scripting)
+8. [Running Tests & Lints](#running-tests--lints)
+9. [Troubleshooting](#troubleshooting)
+10. [Project Structure](#project-structure)
+11. [License](#license)
 
 ---
 
@@ -61,7 +131,7 @@ A safe, dependency-free Windows `C:` drive storage cleaner written in modern Rus
 
 ---
 
-## Step-by-Step Tutorial
+## Detailed Tutorial
 
 ### Step 1: Install Rust on Windows
 
