@@ -1,0 +1,21 @@
+[package]
+name = "clearc"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Safe, dependency-free Windows C: drive cleaner built in modern Rust"
+license = "MIT"
+keywords = ["windows", "cleaner", "cli", "disk", "rust"]
+categories = ["command-line-utilities", "filesystem"]
+
+[[bin]]
+name = "clearc"
+path = "src/main.rs"
+
+[lints.rust]
+unsafe_code = "forbid"
+warnings = "deny"
+
+[lints.clippy]
+all = "warn"
+pedantic = "warn"
